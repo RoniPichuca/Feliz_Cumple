@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las pequeñas cosas que todavía existen</title>
+  <style>
+    :root{
+      --gold:#ffd88a;
+      --rose:#ffb7d5;
+      --violet:#b79cff;
+      --text:#fff7ef;
+      --soft:#eadfd8;
+      --glass:rgba(255,255,255,.09);
+      --line:rgba(255,255,255,.18);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    html{scroll-behavior:smooth}
+
+    body{
+      min-height:100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      overflow-x:hidden;
+      background:#07040d;
+    }
+
+    /* FONDO PRINCIPAL ANIMADO */
+    .animated-bg{
+      position:fixed;
+      inset:0;
+      z-index:-5;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,183,213,.42), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(183,156,255,.38), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(255,216,138,.24), transparent 35%),
+        linear-gradient(135deg,#08040f,#170b2c 38%,#2a1640 65%,#07040d);
+      background-size:180% 180%;
+      animation:bgMove 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgMove{
+      0%{background-position:0% 30%;filter:hue-rotate(0deg)}
+      50%{background-position:80% 50%;filter:hue-rotate(8deg)}
+      100%{background-position:100% 80%;filter:hue-rotate(-6deg)}
+    }
+
+    .aurora{
+      position:fixed;
+      inset:-20%;
+      z-index:-4;
+      background:
+        conic-gradient(from 180deg at 50% 50%,
+          transparent,
+          rgba(255,183,213,.18),
+          transparent,
+          rgba(183,156,255,.18),
+          transparent,
+          rgba(255,216,138,.12),
+          transparent);
+      filter:blur(55px);
+      animation:spin 28s linear infinite;
+      opacity:.95;
+    }
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .stars, .stars:before, .stars:after{
+      position:fixed;
+      content:"";
+      inset:0;
+      z-index:-3;
+      pointer-events:none;
+      background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        radial-gradient(var(--gold) 1px, transparent 1px);
+      background-size:70px 70px, 120px 120px;
+      opacity:.18;
+      animation:starsMove 55s linear infinite;
+    }
+
+    .stars:before{
+      transform:scale(1.4);
+      opacity:.14;
+      animation-duration:80s;
+    }
+
+    .stars:after{
+      transform:scale(.8);
+      opacity:.22;
+      animation-duration:38s;
+    }
+
+    @keyframes starsMove{
+      from{background-position:0 0, 30px 60px}
+      to{background-position:0 -900px, 200px -760px}
+    }
+
+    .butterfly{
+      position:fixed;
+      z-index:-1;
+      font-size:24px;
+      opacity:.45;
+      filter:drop-shadow(0 0 12px rgba(255,255,255,.45));
+      animation:floatButterfly 18s ease-in-out infinite;
+    }
+
+    .b1{left:8%;top:75%;animation-delay:0s}
+    .b2{left:78%;top:65%;animation-delay:4s}
+    .b3{left:45%;top:88%;animation-delay:8s}
+    .b4{left:88%;top:25%;animation-delay:12s}
+
+    @keyframes floatButterfly{
+      0%{transform:translateY(0) translateX(0) rotate(0deg)}
+      30%{transform:translateY(-160px) translateX(40px) rotate(12deg)}
+      60%{transform:translateY(-330px) translateX(-30px) rotate(-10deg)}
+      100%{transform:translateY(-540px) translateX(60px) rotate(8deg)}
+    }
+
+    .music{
+      position:fixed;
+      top:14px;
+      right:14px;
+      z-index:10;
+      width:min(320px, calc(100vw - 28px));
+      padding:12px;
+      background:rgba(0,0,0,.28);
+      border:1px solid var(--line);
+      border-radius:18px;
+      backdrop-filter:blur(14px);
+    }
+
+    audio{width:100%;height:34px}
+
+    header{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:100px 20px 60px;
+    }
+
+    .hero{
+      max-width:900px;
+      animation:rise 1.8s ease both;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:9px 18px;
+      border:1px solid rgba(255,216,138,.45);
+      border-radius:999px;
+      color:var(--gold);
+      letter-spacing:3px;
+      text-transform:uppercase;
+      font-size:12px;
+      margin-bottom:24px;
+      background:rgba(255,255,255,.06);
+      backdrop-filter:blur(12px);
+    }
+
+    h1{
+      font-size:clamp(38px,8vw,86px);
+      line-height:1.02;
+      font-weight:700;
+      letter-spacing:-2px;
+      margin-bottom:24px;
+      text-shadow:0 0 35px rgba(255,183,213,.34);
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg,#fff,var(--rose),var(--gold),#fff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      background-size:250%;
+      animation:shine 5s ease-in-out infinite;
+    }
+
+    @keyframes shine{
+      0%,100%{background-position:0%}
+      50%{background-position:100%}
+    }
+
+    .subtitle{
+      max-width:720px;
+      margin:0 auto 34px;
+      color:var(--soft);
+      font-size:clamp(17px,2.8vw,24px);
+      line-height:1.75;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:15px 28px;
+      border-radius:999px;
+      border:1px solid rgba(255,216,138,.65);
+      color:#160d24;
+      background:linear-gradient(135deg,#fff4d8,#ffc2dc,#d8c8ff);
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      box-shadow:0 18px 45px rgba(255,183,213,.22);
+      transition:.35s ease;
+    }
+
+    .btn:hover{transform:translateY(-4px) scale(1.02)}
+
+    section{
+      width:min(1040px, 92vw);
+      margin:0 auto;
+      padding:64px 0;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      background:var(--glass);
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:clamp(24px,4vw,44px);
+      backdrop-filter:blur(18px);
+      box-shadow:0 24px 70px rgba(0,0,0,.3);
+      animation:rise linear both;
+      animation-timeline:view();
+      animation-range:entry 5% cover 30%;
+    }
+
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, transparent, rgba(255,255,255,.11), transparent);
+      transform:translateX(-100%);
+      animation:sweep 7s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    @keyframes sweep{
+      0%,45%{transform:translateX(-100%)}
+      75%,100%{transform:translateX(100%)}
+    }
+
+    @keyframes rise{
+      from{opacity:0;transform:translateY(34px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    h2{
+      font-size:clamp(28px,5vw,50px);
+      line-height:1.1;
+      margin-bottom:18px;
+      color:#fff4d8;
+    }
+
+    h3{
+      font-size:clamp(20px,3vw,28px);
+      margin-bottom:12px;
+      color:var(--gold);
+    }
+
+    p{
+      color:var(--soft);
+      font-size:clamp(16px,2.3vw,20px);
+      line-height:1.8;
+    }
+
+    .small{
+      font-size:14px;
+      opacity:.76;
+      margin-top:16px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:14px;
+      margin-top:28px;
+    }
+
+    .photo{
+      aspect-ratio:3/4;
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 18px 40px rgba(0,0,0,.35);
+      transform:rotate(var(--r));
+      transition:.45s ease;
+    }
+
+    .photo:hover{
+      transform:rotate(0deg) scale(1.06);
+      z-index:2;
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.03);
+    }
+
+    .letters{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+
+    .letter{
+      padding:24px;
+      min-height:210px;
+      border-radius:24px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      transition:.35s ease;
+    }
+
+    .letter:hover{
+      transform:translateY(-7px);
+      background:rgba(255,255,255,.13);
+    }
+
+    .ticket{
+      margin-top:26px;
+      padding:26px;
+      border:1px dashed rgba(255,216,138,.8);
+      border-radius:26px;
+      background:rgba(0,0,0,.22);
+      display:grid;
+      gap:10px;
+    }
+
+    .final{
+      text-align:center;
+    }
+
+    .hidden{
+      display:none;
+      margin-top:28px;
+      animation:rise 1s ease both;
+    }
+
+    .heart{
+      font-size:42px;
+      margin-top:18px;
+      animation:pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.18)}
+    }
+
+    footer{
+      text-align:center;
+      padding:60px 20px 90px;
+      color:rgba(255,255,255,.68);
+    }
+
+    @media (max-width:820px){
+      .music{position:static;margin:12px auto 0;width:92vw}
+      header{padding-top:42px}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .photo:nth-child(5){grid-column:1/3;aspect-ratio:16/10}
+      .letters{grid-template-columns:1fr}
+      .card{border-radius:24px}
+    }
+
+    @media (max-width:420px){
+      .gallery{gap:10px}
+      section{width:94vw;padding:42px 0}
+      .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  <div class="aurora"></div>
+  <div class="stars"></div>
+  <div class="butterfly b1">🦋</div>
+  <div class="butterfly b2">🦋</div>
+  <div class="butterfly b3">🦋</div>
+  <div class="butterfly b4">🦋</div>
+
+  <div class="music">
+    <audio controls loop>
+      <source src="Musica.mpeg" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <header>
+    <div class="hero">
+      <div class="tag">un pequeño universo para ti</div>
+      <h1><span class="gradient-text">Las pequeñas cosas que todavía existen</span></h1>
+      <p class="subtitle">
+        No preparé esto para hacer ruido. Lo preparé con calma, con memoria y con detalles,
+        porque algunas personas merecen sentirse recordadas de una forma bonita.
+      </p>
+      <a class="btn" href="#inicio">Empezar esta sorpresa ✨</a>
+    </div>
+  </header>
+
+  <section id="inicio">
+    <div class="card">
+      <div class="tag">pequeña cosa 1</div>
+      <h2>Hay detalles que no se borran</h2>
+      <p>
+        Con el tiempo uno olvida muchas cosas. Pero curiosamente algunas permanecen:
+        una canción, una forma de mirar, una risa inesperada, una conversación sencilla…
+        y algunas personas también.
+      </p>
+      <p class="small">
+        Hoy solo quiero que recibas esto como algo sincero, sin presión, sin prisa, sin pedir nada a cambio.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="tag">momentos</div>
+      <h2>Una galería de lo que se queda</h2>
+      <p>
+        Estas imágenes no son solo fotos. Son pequeños mundos guardados en silencio:
+        tu forma de ser, tu calma, tu ternura y esa manera tuya de hacer que algo simple se sienta especial.
+      </p>
+
+      <div class="gallery">
+        <div class="photo" style="--r:-4deg"><img src="foto1.jpg" alt="recuerdo 1"></div>
+        <div class="photo" style="--r:3deg"><img src="foto2.jpg" alt="recuerdo 2"></div>
+        <div class="photo" style="--r:-2deg"><img src="foto3.jpg" alt="recuerdo 3"></div>
+        <div class="photo" style="--r:4deg"><img src="foto4.jpg" alt="recuerdo 4"></div>
+        <div class="photo" style="--r:-3deg"><img src="foto5.jpg" alt="recuerdo 5"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="tag">cosas que admiro</div>
+      <h2>Lo bonito de ti está en los detalles</h2>
+
+      <div class="letters">
+        <div class="letter">
+          <h3>Tu calma</h3>
+          <p>Hay algo en tu forma de estar que transmite tranquilidad, incluso cuando no dices demasiado.</p>
+        </div>
+        <div class="letter">
+          <h3>Tu mundo interior</h3>
+          <p>Se nota que guardas muchas cosas dentro: pensamientos, sueños, canciones y silencios que también hablan.</p>
+        </div>
+        <div class="letter">
+          <h3>Tu manera de quedarse</h3>
+          <p>No todas las personas se quedan en la memoria. Algunas sí. Tú eres de esas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="tag">el viaje pendiente</div>
+      <h2>Una idea que todavía sonríe</h2>
+      <p>
+        Hay una frase que todavía me acompaña: sigo pensando que algún día viajaré para verte.
+        No lo digo como presión ni promesa pesada. Lo digo como una idea bonita que sigue existiendo.
+      </p>
+
+      <div class="ticket">
+        <p><strong>Boleto simbólico</strong></p>
+        <p><strong>Pasajera:</strong> tú</p>
+        <p><strong>Destino:</strong> donde coincidan las historias pendientes</p>
+        <p><strong>Estado:</strong> disponible</p>
+        <p><strong>Fecha:</strong> cuando la vida nos deje hacerlo bien</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card final">
+      <div class="tag">último mensaje</div>
+      <h2>Por si un día lo olvidas</h2>
+      <p>
+        Hay personas que merecen regalos grandes. Y hay personas que merecen algo más importante:
+        sentirse vistas, recordadas y valoradas con cuidado.
+      </p>
+      <br>
+      <button class="btn" onclick="document.getElementById('mensaje').style.display='block'">
+        Abrir mi último mensaje
+      </button>
+
+      <div id="mensaje" class="hidden">
+        <p>
+          Feliz cumpleaños. No hice esto para pedirte nada. Lo hice porque, aunque el tiempo pase,
+          hay detalles que todavía existen. Y tú sigues siendo alguien muy especial para mí.
+        </p>
+        <div class="heart">❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Hecho con calma, memoria y mucho cariño.
+  </footer>
+</body>
+</html>
